@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Inventario MercaRed</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Registro de Productos</h2>
+
+    <form id="formProducto">
+        <input type="text" id="codigo" placeholder="Código" required>
+        <input type="text" id="nombre" placeholder="Nombre" required>
+        <input type="text" id="proveedor" placeholder="Proveedor" required>
+        <input type="number" id="stock" placeholder="Stock" required>
+        <input type="number" id="precio" placeholder="Precio Unitario" required>
+
+        <select id="categoria">
+            <option value="A">Alimentos</option>
+            <option value="L">Limpieza</option>
+            <option value="T">Tecnología</option>
+            <option value="R">Ropa</option>
+        </select>
+
+        <div id="campoFechaVencimiento" class="campo-oculto">
+            <input type="date" id="fechaVencimiento" placeholder="Fecha de Vencimiento">
+        </div>
+
+        <div id="campoGarantia" class="campo-oculto">
+            <input type="number" id="garantiaMeses" placeholder="Garantía (meses)" min="0">
+        </div>
+
+        <button type="submit">Guardar Producto</button>
+    </form>
+
+    <h2>Inventario</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Nombre</th>
+                <th>Proveedor</th>
+                <th>Stock</th>
+                <th>Precio</th>
+                <th>Categoría</th>
+                <th>Fecha Vencimiento</th>
+                <th>Garantía</th>
+                <th>Precio Final</th>
+            </tr>
+        </thead>
+
+        <tbody id="tablaProductos">
+            <!-- Aquí se insertan los datos dinámicamente -->
+        </tbody>
+    </table>
+
+    <h3>Total Inventario: $<span id="total">0.00</span></h3>
+
+</div>
+
+<!-- Scripts (ORDEN IMPORTANTE) -->
+<script src="model/Producto.js"></script>
+<script src="model/Alimento.js"></script>
+<script src="model/Tecnologia.js"></script>
+<script src="controller/main.js"></script>
+
+</body>
+</html>
